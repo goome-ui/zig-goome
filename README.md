@@ -362,7 +362,7 @@ Everything from <a href="https://github.com/goome-ui/c-goome/blob/main/include/g
 | `g.begin(mon)` / `g.end(canvas, &hits)` | a frame, hits are `[]const Rect` |
 | `g.hotkey("alt+h", 1)`, `g.keyboard(true)`, `g.grab(true)`, `g.pointer()` | input |
 | `g.controlPath()`, `goome.send(dir, msg)` | the control fifo |
-| `g.setTitle`, `setSize`, `setPosition`, `setState`, `drag`, `show`, `setCursor`, `clipboard`, `setClipboard`, `dropPath` | app windows |
+| `g.setTitle`, `setIcon`, `setSize`, `setPosition`, `setState`, `drag`, `show`, `setCursor`, `clipboard`, `setClipboard`, `dropPath` | app windows |
 | `g.push(ev)`, `pushClick`, `frame()`, `frameDirty()`, `frameCopy(buf, stride, .rgba, rect)`, `hit(x, y)`, `resize` | offscreen |
 | `goome.Bitmap.load` / `loadMem` / `fromArgb` / `wrap` | `deinit()` frees it, twice is fine |
 | `goome.Font.load` / `loadIndex` / `loadMem` / `system` | `measure`, `width`, `lineHeight`, `fallback`, `deinit()` |
