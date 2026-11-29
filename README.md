@@ -267,7 +267,7 @@ ui.toast("saved", 2000);
 ```
 
 <p align="center">
-<code>ui.theme()</code> is the real <code>goome_theme</code>, so every color and size is a field (<code>ui.theme().accent = 0xFF6FDC5F</code>). <code>themeDark</code>, <code>themeLight</code>, <code>themeMake(accent, dark, radius)</code> and <code>themePreset</code> are on the ui, the style stack is <code>pushColor</code> / <code>pushNum</code> / <code>pushRadii</code> / <code>pushFont</code> / <code>pushSkin</code> / <code>pushTheme</code> / <code>pushIcon</code> and <code>pop(n)</code>.<br>
+<code>ui.theme()</code> is the real <code>goome_theme</code>, so every color and size is a field (<code>ui.theme().accent = 0xFF6FDC5F</code>). <code>themeDark</code>, <code>themeLight</code>, <code>themeMake(accent, dark, radius)</code> and <code>themePreset</code> (with the names in <code>goome.themes</code>, <code>goome.themes.sky</code> for one) are on the ui, the style stack is <code>pushColor</code> / <code>pushNum</code> / <code>pushRadii</code> / <code>pushFont</code> / <code>pushSkin</code> / <code>pushTheme</code> / <code>pushIcon</code> and <code>pop(n)</code>.<br>
 <code>ui.custom(id, w, h, flags, &item)</code> plus <code>ui.canvas()</code> draws whole new widgets, <code>ui.store(id, n)</code> keeps a few f64s per widget between frames.
 </p>
 </details>
