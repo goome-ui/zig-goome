@@ -267,7 +267,7 @@ ui.toast("saved", 2000);
 ```
 
 <p align="center">
-<code>ui.theme()</code> is the real <code>goome_theme</code>, so every color and size is a field (<code>ui.theme().accent = 0xFF6FDC5F</code>). <code>themeDark</code>, <code>themeLight</code>, <code>themeMake(accent, dark, radius)</code> and <code>themePreset</code> are on the ui, the style stack is <code>pushColor</code> / <code>pushNum</code> / <code>pushRadii</code> / <code>pushFont</code> / <code>pushSkin</code> / <code>pushTheme</code> / <code>pushIcon</code> and <code>pop(n)</code>.<br>
+<code>ui.theme()</code> is the real <code>goome_theme</code>, so every color and size is a field (<code>ui.theme().accent = 0xFF6FDC5F</code>). <code>themeDark</code>, <code>themeLight</code>, <code>themeMake(accent, dark, radius)</code> and <code>themePreset</code> (with the names in <code>goome.themes</code>, <code>goome.themes.sky</code> for one) are on the ui, the style stack is <code>pushColor</code> / <code>pushNum</code> / <code>pushRadii</code> / <code>pushFont</code> / <code>pushSkin</code> / <code>pushTheme</code> / <code>pushIcon</code> and <code>pop(n)</code>.<br>
 <code>ui.custom(id, w, h, flags, &item)</code> plus <code>ui.canvas()</code> draws whole new widgets, <code>ui.store(id, n)</code> keeps a few f64s per widget between frames.
 </p>
 </details>
@@ -362,7 +362,7 @@ Everything from <a href="https://github.com/goome-ui/c-goome/blob/main/include/g
 | `g.begin(mon)` / `g.end(canvas, &hits)` | a frame, hits are `[]const Rect` |
 | `g.hotkey("alt+h", 1)`, `g.keyboard(true)`, `g.grab(true)`, `g.pointer()` | input |
 | `g.controlPath()`, `goome.send(dir, msg)` | the control fifo |
-| `g.setTitle`, `setSize`, `setPosition`, `setState`, `drag`, `show`, `setCursor`, `clipboard`, `setClipboard`, `dropPath` | app windows |
+| `g.setTitle`, `setIcon`, `setSize`, `setPosition`, `setState`, `drag`, `show`, `setCursor`, `clipboard`, `setClipboard`, `dropPath` | app windows |
 | `g.push(ev)`, `pushClick`, `frame()`, `frameDirty()`, `frameCopy(buf, stride, .rgba, rect)`, `hit(x, y)`, `resize` | offscreen |
 | `goome.Bitmap.load` / `loadMem` / `fromArgb` / `wrap` | `deinit()` frees it, twice is fine |
 | `goome.Font.load` / `loadIndex` / `loadMem` / `system` | `measure`, `width`, `lineHeight`, `fallback`, `deinit()` |

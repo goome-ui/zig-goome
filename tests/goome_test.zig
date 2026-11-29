@@ -110,7 +110,7 @@ test "constants" {
     try expectEqual(@as(c_int, -5), goome.errorCode(error.Again));
     try expect(goome.toError(c.GOOME_ENOTSUP) == error.NotSupported);
     try expect(goome.strerror(c.GOOME_ENOTSUP).len > 0);
-    try expectEqualStrings("0.5.5", goome.version);
+    try expectEqualStrings("0.5.8", goome.version);
     try expectEqual(@as(c_int, 13), @intFromEnum(goome.EventType.text));
     try expectEqual(@as(c_int, 14), @intFromEnum(goome.EventType.preedit));
     const eases = [_]goome.Ease{ .smooth, .linear, .out, .in_out, .back, .custom, .in, .spring, .bounce };
@@ -1268,4 +1268,40 @@ test "a11y tree and actions match C" {
     try expectEqual(@as(usize, 1), t.nodes.len);
     try expect(t.nodes[0].role == .button and t.nodes[0].parent == null);
     try expectEqualStrings("Hi", t.nodes[0].label);
+}
+
+test "window icon" {
+    var px = [_]u32{0xFF3366CC} ** 16;
+    var icon = try goome.Bitmap.fromArgb(&px, 4, 4);
+    defer icon.deinit();
+    const off = try goome.Goome.openOffscreen(100, 100, 1);
+    defer off.deinit();
+    try std.testing.expectError(error.NotSupported, off.setIcon(&icon));
+    try std.testing.expectError(error.NotSupported, off.setIcon(null));
+    const g = try goome.Goome.open(.{ .backend = .@"test", .mode = .window, .width = 100, .height = 100, .test_script = "end 10" });
+    defer g.deinit();
+    try g.setIcon(&icon);
+    try g.setIcon(null);
+    var empty: goome.Bitmap = .{};
+    try std.testing.expectError(error.BadArgument, g.setIcon(&empty));
+    const wide = try alloc.alloc(u32, 1025 * 2);
+    defer alloc.free(wide);
+    @memset(wide, 0xFF000000);
+    var big = try goome.Bitmap.fromArgb(wide, 1025, 2);
+    defer big.deinit();
+    try std.testing.expectError(error.BadArgument, g.setIcon(&big));
+}
+
+test "sky preset" {
+    try expectEqual(@as(c_int, 7), goome.themes.sky);
+    try expectEqual(goome.themes.sky + 1, goome.themes.count);
+    const g = try goome.Goome.openOffscreen(100, 100, 1);
+    defer g.deinit();
+    const u = try g.ui();
+    defer u.deinit();
+    try u.themePreset(goome.themes.light);
+    const light = u.theme().*;
+    try u.themePreset(goome.themes.sky);
+    try expect(u.theme().accent != light.accent or u.theme().bg != light.bg);
+    try std.testing.expectError(error.BadArgument, u.themePreset(goome.themes.count));
 }

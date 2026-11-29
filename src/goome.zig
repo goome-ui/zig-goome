@@ -265,6 +265,18 @@ pub const mod = struct {
 };
 
 /// Capability bits `Goome.caps` can return. Not every backend has all of them.
+pub const themes = struct {
+    pub const dark = c.GOOME_PRESET_DARK;
+    pub const light = c.GOOME_PRESET_LIGHT;
+    pub const midnight = c.GOOME_PRESET_MIDNIGHT;
+    pub const paper = c.GOOME_PRESET_PAPER;
+    pub const mint = c.GOOME_PRESET_MINT;
+    pub const high_contrast = c.GOOME_PRESET_HIGH_CONTRAST;
+    pub const rose = c.GOOME_PRESET_ROSE;
+    pub const sky = c.GOOME_PRESET_SKY;
+    pub const count = c.GOOME_PRESET_COUNT;
+};
+
 pub const cap = struct {
     /// Can grab the screen.
     pub const capture = c.GOOME_CAP_CAPTURE;
@@ -737,6 +749,10 @@ pub const Goome = opaque {
     /// Changes the window title.
     pub fn setTitle(g: *Goome, title: [*:0]const u8) Error!void {
         try check(c.goome_window_title(g.raw(), title));
+    }
+
+    pub fn setIcon(g: *Goome, icon: ?*const Bitmap) Error!void {
+        try check(c.goome_window_icon(g.raw(), if (icon) |b| &b.raw else null));
     }
 
     /// Sets the client size, logical.
